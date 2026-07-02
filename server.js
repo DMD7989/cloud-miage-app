@@ -18,6 +18,8 @@ Date().toISOString()}</td></tr>
  </table>
  <p><i>Deploye sur Render.com (PaaS)</i></p>
  </body></html>
+ <tr><td><b>Env</b></td><td>${process.env.APP_ENV ||
+'development'}</td></tr>
  `);
 });
 app.get('/health', (req, res) => {
