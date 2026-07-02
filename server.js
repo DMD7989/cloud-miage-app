@@ -15,11 +15,11 @@ app.get('/', (req, res) => {
  <tr><td><b>Nom</b></td><td>Djimé Dembélé M1 MIAGE</td></tr>
  <tr><td><b>Heure serveur</b></td><td>${new
             Date().toISOString()}</td></tr>
+ <tr><td><b>Env</b></td><td>${process.env.APP_ENV ||
+        'development'}</td></tr>
  </table>
  <p><i>Deploye sur Render.com (PaaS)</i></p>
  </body></html>
- <tr><td><b>Env</b></td><td>${process.env.APP_ENV ||
-        'development'}</td></tr>
  `);
 });
 app.get('/health', (req, res) => {
