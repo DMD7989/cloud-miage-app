@@ -2,29 +2,29 @@ const express = require('express');
 const app = express();
 const PORT = process.env.PORT || 3000;
 app.get('/', (req, res) => {
- res.send(`
+    res.send(`
  <html><body style='font-family:Arial;max-width:600px;margin:50px auto'>
  <h1>Cloud Computing M1 MIAGE</h1>
  <h2>Informations de l'environnement PaaS</h2>
  <table border='1' cellpadding='8'>
  <tr><td><b>Hostname</b></td><td>${process.env.HOSTNAME ||
-'local'}</td></tr>
+        'local'}</td></tr>
  <tr><td><b>Port</b></td><td>${PORT}</td></tr>
  <tr><td><b>Node version</b></td><td>${process.version}</td></tr>
  <tr><td><b>Platform</b></td><td>${process.platform}</td></tr>
- <tr><td><b>Djimé</b></td><td>Dembélé M1 MIAGE</td></tr>
+ <tr><td><b>Nom</b></td><td>Djimé Dembélé M1 MIAGE</td></tr>
  <tr><td><b>Heure serveur</b></td><td>${new
-Date().toISOString()}</td></tr>
+            Date().toISOString()}</td></tr>
  </table>
  <p><i>Deploye sur Render.com (PaaS)</i></p>
  </body></html>
  <tr><td><b>Env</b></td><td>${process.env.APP_ENV ||
-'development'}</td></tr>
+        'development'}</td></tr>
  `);
 });
 app.get('/health', (req, res) => {
- res.json({ status: 'OK', uptime: process.uptime() });
+    res.json({ status: 'OK', uptime: process.uptime() });
 });
 app.listen(PORT, () => {
- console.log(`Serveur demarre sur le port ${PORT}`);
+    console.log(`Serveur demarre sur le port ${PORT}`);
 });
